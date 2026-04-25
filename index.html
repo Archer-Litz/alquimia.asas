@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de Criação Alquímica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at 50% 0%, #1e3a8a22 0%, #0f172a 70%);
+        }
+        .header-font {
+            font-family: 'Cinzel', serif;
+        }
+        .alquimia-preview {
+            background-color: #1e293b;
+            border-left: 4px solid #10b981; /* Emerald-500 */
+            white-space: pre-wrap;
+        }
+        .input-field {
+            background: #1e293b;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: #10b981;
+            outline: none;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <header class="max-w-6xl mx-auto text-center mb-12">
+        <h1 class="header-font text-4xl md:text-5xl font-bold text-emerald-500 mb-4">Laboratório Alquímico</h1>
+        <p class="text-slate-400 max-w-3xl mx-auto">Sintetize materiais e crie matrizes, poções, pílulas ou encantamentos através da lei da troca equivalente e conhecimento puro.</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- COLUNA DA ESQUERDA: FORMULÁRIO -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="bg-slate-800 p-6 rounded-xl shadow-2xl border border-slate-700/50">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                    <span class="text-emerald-500">⚗️</span> Forja de Criação
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">Nome da Criação</label>
+                        <input type="text" id="nome" placeholder="Ex: Matriz de Trovão Izanagi" class="w-full p-2 rounded input-field">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">Descrição da Criação</label>
+                        <textarea id="descricao" rows="5" placeholder="Descreva os materiais usados, o processo alquímico, efeitos e a área de alcance (se aplicável)..." class="w-full p-2 rounded input-field"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Tipo de Técnica</label>
+                            <select id="tipo" class="w-full p-2 rounded input-field">
+                                <option value="Pílula">Pílula (Refino Sólido)</option>
+                                <option value="Poção">Poção (Mistura Líquida)</option>
+                                <option value="Matriz">Matriz (Estrutura/Área)</option>
+                                <option value="Encantamento">Encantamento (Em Item)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Nível de Alquimista</label>
+                            <select id="nivel" class="w-full p-2 rounded input-field">
+                                <option value="F">Rank F (Iniciante)</option>
+                                <option value="E">Rank E (Aprendiz)</option>
+                                <option value="D">Rank D (Intermediário)</option>
+                                <option value="C">Rank C (Avançado)</option>
+                                <option value="B">Rank B (Especialista)</option>
+                                <option value="A">Rank A (Grande Alquimista)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Pureza do Material (%)</label>
+                            <input type="text" id="pureza" placeholder="Ex: 25%" class="w-full p-2 rounded input-field">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Rank da Criação</label>
+                            <input type="text" id="rank" placeholder="Ex: Mesmo dos Catalisadores" class="w-full p-2 rounded input-field">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">Tipos de Materiais (Cores)</label>
+                        <input type="text" id="materiais" placeholder="Ex: Roxo, Escamas de Dragão" class="w-full p-2 rounded input-field">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Gasto</label>
+                            <input type="text" id="gasto" placeholder="Ex: 400 de Seigen" class="w-full p-2 rounded input-field">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Cooldown</label>
+                            <input type="text" id="cooldown" placeholder="Ex: N/A ou 2 turnos" class="w-full p-2 rounded input-field">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex gap-3">
+                    <button onclick="copyToClipboard()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition-all shadow-lg active:scale-95">
+                        Copiar Molde
+                    </button>
+                    <button onclick="clearForm()" class="px-4 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-all">
+                        Limpar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUNA DA DIREITA: PREVIEW E TUTORIAL -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- PREVIEW EM TEMPO REAL -->
+            <div class="bg-slate-900 border border-slate-700 rounded-xl overflow-hidden shadow-xl">
+                <div class="bg-slate-800 px-4 py-2 text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-700 flex justify-between items-center">
+                    Visualização do Registro
+                    <span id="copy-status" class="hidden text-emerald-400 italic">Copiado para a prancheta!</span>
+                </div>
+                <div id="molde-output" class="p-6 text-sm md:text-base alquimia-preview font-mono leading-relaxed text-slate-300">
+                    <!-- Gerado via JS -->
+                </div>
+            </div>
+
+            <!-- TABS DE LORE E AUXÍLIO -->
+            <div class="bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-700/50">
+                <div class="flex flex-wrap border-b border-slate-700 mb-4">
+                    <button onclick="switchTab('conceito')" id="tab-conceito" class="pb-2 px-4 border-b-2 border-emerald-500 text-emerald-500 font-bold transition-all">Conceito</button>
+                    <button onclick="switchTab('vertentes')" id="tab-vertentes" class="pb-2 px-4 border-b-2 border-transparent text-slate-400 hover:text-white transition-all">Vertentes</button>
+                    <button onclick="switchTab('ranks')" id="tab-ranks" class="pb-2 px-4 border-b-2 border-transparent text-slate-400 hover:text-white transition-all">Limites por Rank</button>
+                    <button onclick="switchTab('aprendizado')" id="tab-aprendizado" class="pb-2 px-4 border-b-2 border-transparent text-slate-400 hover:text-white transition-all">Aprendizado</button>
+                </div>
+
+                <!-- CONCEITO BÁSICO -->
+                <div id="content-conceito" class="text-sm space-y-4 text-slate-300">
+                    <p><strong class="text-white text-base">❇️ O que é a Alquimia?</strong></p>
+                    <p>A alquimia é a arte de transformar e refinar materiais para gerar efeitos específicos. É um processo que exige compreensão sobre a natureza dos componentes e suas interações. Ao combinar materiais, o usuário molda propriedades resultando em algo novo.</p>
+                    <div class="p-3 bg-slate-900/50 rounded border border-slate-700 text-slate-400">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Depende puramente de sua <b class="text-emerald-400">Inteligência</b> (pontos brutos, ignorando buffs de raça/poderes).</li>
+                            <li>Nem toda criação será perfeita. O desempenho depende da qualidade dos ingredientes e manipulação.</li>
+                            <li><b class="text-red-400">Regra:</b> Para usar este sistema, o usuário NÃO pode possuir um poder principal.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- VERTENTES (TIPOS DE CRIAÇÃO) -->
+                <div id="content-vertentes" class="hidden text-sm space-y-4 text-slate-300 overflow-y-auto max-h-64 pr-2">
+                    <div>
+                        <h4 class="font-bold text-emerald-400">💊 Mestre de Pílulas</h4>
+                        <p class="text-xs mb-2">Foco na condensação extrema de materiais sólidos. Efeitos consistentes e duradouros. Exige caldeirão e precisão extrema no preparo.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-400">🧪 Mestre de Poções</h4>
+                        <p class="text-xs mb-2">Manipulação de líquidos. Efeitos imediatos e versáteis, porém instáveis e de curta duração. Exige caldeirão, sendo altamente suscetível a reações dinâmicas.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-400">🔯 Engenheiro de Matrizes</h4>
+                        <p class="text-xs mb-2">Criação de estruturas que afetam áreas. Exige uso de catalisadores. Sem um bom catalisador, a matriz colapsa. Essencial planejamento estrutural.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-400">📜 Mestre de Encantamentos</h4>
+                        <p class="text-xs">Aplicação de propriedades em objetos (armas/armaduras). Exige pergaminhos ou superfícies de inscrição como intermediários antes de fixar o efeito no alvo.</p>
+                    </div>
+                </div>
+
+                <!-- RANKS E LIMITES -->
+                <div id="content-ranks" class="hidden text-sm space-y-3 text-slate-300 overflow-y-auto max-h-64 pr-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-2 border border-slate-700 rounded bg-slate-900/50">
+                            <span class="font-bold text-white">Rank F (Iniciante)</span>
+                            <ul class="text-xs mt-1 text-slate-400">
+                                <li>Limite Pureza/Efic: <b class="text-red-400">5%</b></li>
+                                <li>Inteligência Mín: 10</li>
+                                <li>Alta dependência de erro e acerto.</li>
+                            </ul>
+                        </div>
+                        <div class="p-2 border border-slate-700 rounded bg-slate-900/50">
+                            <span class="font-bold text-emerald-300">Rank E (Aprendiz)</span>
+                            <ul class="text-xs mt-1 text-slate-400">
+                                <li>Limite Pureza/Efic: <b class="text-yellow-400">25%</b></li>
+                                <li>Inteligência Mín: 30 | Nível 30+</li>
+                                <li>3 criações registradas necessárias.</li>
+                            </ul>
+                        </div>
+                        <div class="p-2 border border-slate-700 rounded bg-slate-900/50">
+                            <span class="font-bold text-emerald-400">Rank D (Intermediário)</span>
+                            <ul class="text-xs mt-1 text-slate-400">
+                                <li>Limite Pureza/Efic: <b class="text-yellow-400">40%</b></li>
+                                <li>Inteligência Mín: 50 | Nível 40+</li>
+                                <li>6 criações registradas necessárias.</li>
+                            </ul>
+                        </div>
+                        <div class="p-2 border border-slate-700 rounded bg-slate-900/50">
+                            <span class="font-bold text-emerald-500">Rank C (Avançado)</span>
+                            <ul class="text-xs mt-1 text-slate-400">
+                                <li>Limite Pureza/Efic: <b class="text-green-400">50%</b></li>
+                                <li>Inteligência Mín: 70 | Nível 50+</li>
+                                <li>10 criações registradas necessárias.</li>
+                            </ul>
+                        </div>
+                        <div class="p-2 border border-slate-700 rounded bg-slate-900/50">
+                            <span class="font-bold text-emerald-600">Rank B (Especialista)</span>
+                            <ul class="text-xs mt-1 text-slate-400">
+                                <li>Limite Pureza/Efic: <b class="text-green-400">65%</b></li>
+                                <li>Inteligência Mín: 100 | Nível 60+</li>
+                                <li>15 criações registradas necessárias.</li>
+                            </ul>
+                        </div>
+                        <div class="p-2 border border-slate-700 rounded bg-slate-900/50">
+                            <span class="font-bold text-teal-400">Rank A (Grande Alq.)</span>
+                            <ul class="text-xs mt-1 text-slate-400">
+                                <li>Limite Pureza/Efic: <b class="text-teal-400">Alto/Variável</b></li>
+                                <li>Nível 70+</li>
+                                <li>Controle quase absoluto na criação.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- APRENDIZADO -->
+                <div id="content-aprendizado" class="hidden text-sm space-y-4 text-slate-300">
+                    <p>O aprendizado inicial requer 3 dias reais, rolando 1d100 (podendo receber bônus de inteligência).</p>
+                    <ul class="space-y-2">
+                        <li class="bg-slate-900 p-2 rounded border-l-2 border-emerald-500">
+                            <b class="text-white">Dia 1: Teoria</b><br>
+                            Alvo: <span class="text-emerald-400 font-bold">+80</span> no dado.<br>
+                            <span class="text-xs text-slate-400">Cooldown: 2min/dado. Punição: 1h de mute.</span>
+                        </li>
+                        <li class="bg-slate-900 p-2 rounded border-l-2 border-emerald-500">
+                            <b class="text-white">Dia 2: Manipulação</b><br>
+                            Alvo: <span class="text-emerald-400 font-bold">+65</span> no dado.<br>
+                            <span class="text-xs text-slate-400">Cooldown: 1min/dado. Punição: 30min de mute.</span>
+                        </li>
+                        <li class="bg-slate-900 p-2 rounded border-l-2 border-emerald-500">
+                            <b class="text-white">Dia 3: Primeira Criação</b><br>
+                            Alvo: <span class="text-emerald-400 font-bold">+90</span> no dado.<br>
+                            <span class="text-xs text-slate-400">Cooldown: 2min/dado. Punição: 1h de mute.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-16 text-center text-slate-500 text-xs pb-10">
+        Desenvolvido para Mestres da Troca Equivalente | © 2026
+    </footer>
+
+    <script>
+        const inputs = ['nome', 'descricao', 'tipo', 'nivel', 'pureza', 'materiais', 'gasto', 'rank', 'cooldown'];
+        const output = document.getElementById('molde-output');
+
+        function updatePreview() {
+            const data = {};
+            inputs.forEach(id => {
+                data[id] = document.getElementById(id).value || '...';
+            });
+
+            // Formatação Exata pedida pelo usuário com os __*** no início e fim
+            let template = `__***▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
+
+[❇️] Molde de Criação de Técnicas de Alquimista:
+
+▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
+
+❮❖❯ Nome da Criação: ${data.nome}
+
+❮❖❯ Descrição da Criação: ${data.descricao}
+
+❮❖❯ Tipo De Técnica (Matriz, Pílula, Encantamento...): ${data.tipo} 
+
+❮❖❯ Nível de Alquimista: ${data.nivel}
+
+❮❖❯ Pureza do Material (Seja catalisador, materiais puros ou pergaminhos): ${data.pureza} 
+
+❮❖❯ Tipos de Materiais (Cores): ${data.materiais} 
+
+❮❖❯ Gasto: ${data.gasto}
+
+❮❖❯ Rank da Criação: ${data.rank}
+
+❮❖❯ Cooldown (Caso tenha): ${data.cooldown}
+
+❮❖❯ Imagem (Opcional):
+
+▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰***__`;
+
+            output.innerText = template;
+        }
+
+        // Listeners para update automático
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', updatePreview);
+        });
+
+        function copyToClipboard() {
+            const text = output.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const status = document.getElementById('copy-status');
+            status.classList.remove('hidden');
+            setTimeout(() => status.classList.add('hidden'), 2000);
+        }
+
+        function clearForm() {
+            inputs.forEach(id => {
+                if(id !== 'tipo' && id !== 'nivel') {
+                    document.getElementById(id).value = '';
+                }
+            });
+            updatePreview();
+        }
+
+        function switchTab(tabId) {
+            const tabs = ['conceito', 'vertentes', 'ranks', 'aprendizado'];
+            
+            tabs.forEach(t => {
+                const content = document.getElementById(`content-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                
+                if(t === tabId) {
+                    content.classList.remove('hidden');
+                    btn.classList.add('border-emerald-500', 'text-emerald-500');
+                    btn.classList.remove('border-transparent', 'text-slate-400');
+                } else {
+                    content.classList.add('hidden');
+                    btn.classList.remove('border-emerald-500', 'text-emerald-500');
+                    btn.classList.add('border-transparent', 'text-slate-400');
+                }
+            });
+        }
+
+        // Inicializar
+        updatePreview();
+    </script>
+</body>
+</html>
